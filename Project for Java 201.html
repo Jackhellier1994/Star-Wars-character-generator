@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star wars charactor finder</title>
+    <style>
+        body {
+            background-color: green;
+            font-size: 15px;
+        }
+
+        #header {
+            text-align: center;
+            font-size: 30px;
+            text-decoration: underline;
+            background-color: green;
+            height: 25%;
+            width: auto;
+            /* border: 2px, solid, black; */
+        } 
+
+        #page {
+            text-align: center;
+            width: auto;
+            height: auto;
+        }
+        #button {
+            border: 5px, solid, black;
+            border-radius: 20px;
+            height: 50px;
+            width: 100px;
+            font-size: 20px;
+            padding: 10px;
+            margin-top: 25px;
+            margin-left: auto;
+            margin-right: auto;
+            display: flex; 
+            align-items: center;
+        }
+
+        #button:hover {
+            background-color: aqua;    
+        }
+
+        #button2 {
+            height: 50px;
+            width: 100px;
+            display: flex;
+            margin-left: auto;
+            margin-right: auto;
+            padding-top: 50px;
+        }
+
+        #character {
+            margin-top: 75px;
+            margin-left: auto;
+            margin-right: auto;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            margin-bottom: 15px;
+        }
+    </style>
+
+</head>
+<body>
+    <div id="header">
+        <h1>Star Wars Character Generator</h1>
+    </div>
+
+    <div id="page">
+
+        <h2>Click below button to generate a random star wars charactor!<br>Go on, see who you get!</h2>
+
+        <div id="button">
+            <b>Character Generator</b>
+        </div>
+
+        <div id="character"></div>
+    </div>
+
+
+    <script>
+        function generateCharacter() {
+            const number = Math.ceil(Math.random()*83);
+
+            fetch (`https://swapi.dev/api/people/${number}/`)
+            .then (response => response.json ())
+            .then (data => 
+            {console.log (data)
+
+            const name = data.name;
+            const height = data.height;
+            const mass = data.mass;
+            const hair_color = data.hair_color;
+            const skin_color = data.skin_color;
+            const birth_year = data.birth_year;
+            const gender = data.gender;
+
+            const html = `
+                <h2>${name}</h2><br>
+                <ul>
+                    <li>Height: ${height} cm</li>
+                    <li>Weight: ${mass} kg</li>
+                    <li>Hair colour: ${hair_color}</li>
+                    <li>Skin colour: ${skin_color}</li>
+                    <li>Birth year: ${birth_year}</li>
+                    <li>Gender: ${gender}</li>
+                </ul>
+                `;
+
+            const container = document.getElementById   ("character")
+            container.innerHTML = html;
+            });
+    }
+
+        document.getElementById("button").addEventListener("click", generateCharacter);
+    </script>    
+</body>
+</html>
